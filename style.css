@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    overflow: hidden;
+    background-color: #111;
+    color: #f0f0f0;
+}
+
+#scene-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* --- ENHANCEMENT: Beautiful Info Panel Styling --- */
+#info-panel {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 280px;
+    background: rgba(20, 20, 30, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px;
+    color: #f0f0f0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 100;
+    pointer-events: none; /* Ignore mouse events */
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+#info-panel.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+#info-panel h2 {
+    margin: 0 0 15px 0;
+    font-size: 24px;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+#info-panel p {
+    margin: 8px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#info-panel p strong {
+    color: #a0c4ff; /* A nice highlight color */
+    display: inline-block;
+    width: 80px;
+}
+
+#info-panel .fact {
+    margin-top: 15px;
+    font-style: italic;
+    font-size: 13px;
+    color: #bdb2ff;
+    border-left: 3px solid #bdb2ff;
+    padding-left: 10px;
+}
+
+/* --- ENHANCEMENT: Upgraded Controls Panel Styling --- */
+.controls-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 250px;
+    background: rgba(20, 20, 30, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 100;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.panel-header h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+button {
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+button:active {
+    transform: scale(0.95);
+}
+
+.speed-controls {
+    max-height: calc(100vh - 200px); /* Prevent panel from being too tall */
+    overflow-y: auto;
+    padding-right: 5px;
+    margin-bottom: 15px;
+}
+
+.speed-controls::-webkit-scrollbar { width: 4px; }
+.speed-controls::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 2px; }
+
+.control-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.control-group label {
+    flex-basis: 65px; /* Give labels consistent space */
+    font-size: 13px;
+}
+
+.control-group input[type="range"] {
+    flex-grow: 1;
+    margin: 0 10px;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    outline: none;
+}
+.control-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: #a0c4ff;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.control-group span {
+    flex-basis: 40px;
+    text-align: right;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.panel-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.dark-mode-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.toggle-slider {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+    background: #555;
+    border-radius: 20px;
+    transition: background 0.2s;
+}
+
+.toggle-slider:before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 2px;
+    bottom: 2px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+#dark-mode-toggle { opacity: 0; width: 0; height: 0; }
+#dark-mode-toggle:checked + .toggle-slider { background: #5865f2; }
+#dark-mode-toggle:checked + .toggle-slider:before { transform: translateX(14px); }

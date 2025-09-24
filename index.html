@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Solar System Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <div id="scene-container"></div>
+    
+    <div id="info-panel">
+        <h2 id="info-name">Solar System</h2>
+        <p><strong>Type:</strong> <span id="info-type">Our home system</span></p>
+        <p><strong>Diameter:</strong> <span id="info-diameter">~287.46 billion km</span></p>
+        <p><strong>Day:</strong> <span id="info-day">N/A</span></p>
+        <p><strong>Year:</strong> <span id="info-year">N/A</span></p>
+        <p class="fact" id="info-fact">Hover over a celestial body to learn more about it.</p>
+    </div>
+
+    <div class="controls-panel">
+        <div class="panel-header">
+            <h3>Solar System Controls</h3>
+            <div class="action-buttons">
+                <button id="pause-btn" title="Pause/Resume">⏯</button>
+                <button id="reset-btn" title="Reset Speeds">↻</button>
+                <button id="reset-camera-btn" title="Reset View">⌂</button>
+            </div>
+        </div>
+        
+        <div class="speed-controls" id="speed-controls"></div>
+        
+        <div class="panel-footer">
+            <label class="dark-mode-toggle">
+                <span>Dark Mode</span>
+                <input type="checkbox" id="dark-mode-toggle">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
